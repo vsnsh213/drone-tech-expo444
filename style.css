@@ -1,0 +1,113 @@
+/* style.css для DroneTech Expo (лабораторна №4) */
+
+/* Загальні */
+:root {
+  --primary: #004080;
+  --menu-bg: #0066cc;
+  --menu-hover: #3399ff;
+  --text: #222;
+  --page-bg: #f8f9fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  margin: 0;
+  background-color: var(--page-bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Header / Footer */
+header {
+  background-color: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 18px 10px;
+}
+header h1 { margin: 0; font-size: 28px; }
+
+footer {
+  background-color: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+/* Меню (бонусне завдання) */
+.menu {
+  list-style: none;          /* прибрати маркери */
+  margin: 0;
+  padding: 0;
+  display: flex;             /* горизонтально */
+  justify-content: center;
+  background-color: var(--menu-bg);
+}
+
+.menu li { margin: 0; }
+
+.menu a {
+  display: block;
+  padding: 12px 18px;
+  color: white;
+  text-decoration: none;
+  transition: background-color 0.25s, transform 0.08s;
+  user-select: none;
+}
+
+/* hover та active (реакція миші та натискання) */
+.menu a:hover,
+.menu a:focus {
+  background-color: var(--menu-hover);
+  border-radius: 6px;
+}
+
+.menu a:active {
+  background-color: #002b80;
+  transform: translateY(1px);
+}
+
+/* Основна частина сторінки */
+main {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Бокова колонка */
+.sidebar {
+  flex: 1;
+  padding: 12px;
+  border-right: 1px solid #ddd;
+  background: white;
+}
+
+/* Контент */
+.content {
+  flex: 3;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.02);
+}
+
+/* Таблиця */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+/* Адаптивність (щоб виглядало добре на мобільних) */
+@media (max-width: 720px) {
+  .menu { flex-wrap: wrap; }
+  main { flex-direction: column; }
+  .sidebar { border-right: none; border-bottom: 1px solid #ddd; }
+}
